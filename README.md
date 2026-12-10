@@ -77,3 +77,30 @@ também município e estado, a preços de jun/2024. A comparação é aproximada
   zero em água. Comparar investimento entre os grupos não é confiável.
 - **Água ≥ 99%:** só 22 municípios no total, mas 327 no urbano. É o mesmo efeito da rede pública urbana já
   visto na quebra de série.
+
+## Perguntas 1 e 4: série 2013–2024 e projeção para 2033 (`sql/06`, `sql/07`)
+
+Série estadual em `data/processed/serie_pr.parquet`. Os dados de 2013 a 2022 vêm do SNIS e os de 2024 do
+SINISA. As fórmulas de agregação do SNIS foram conferidas contra os índices publicados. Um detalhe: no SNIS, o
+volume consumido já inclui a água exportada, o que importa a partir de 2017, quando a Sanepar passou a
+informar as transferências na região de Curitiba.
+
+| Indicador | 2013 | 2022 | 2024 (SINISA) | Ritmo 2017–22 | 2033 no ritmo recente | Meta |
+|---|---|---|---|---|---|---|
+| Água total | 91,2% | 96,1% | 89,5%* | +0,46 p.p./ano | ~100% | 99% |
+| Esgoto total | 60,1% | 76,4% | 76,5% | +1,34 p.p./ano | ~91,6% | 90% |
+| Tratamento (esgoto tratado / água consumida) | 62,8% | 74,9% | 77,6% | +0,75 p.p./ano | ~83,3% | 90% |
+| Perdas na distribuição | 33,4% | 35,1% | 33,4% | estável | ~34% | 25% |
+
+\* Quebra de série: o SINISA conta só a rede pública.
+
+- **Pergunta 1:** no ritmo do SNIS, a água chegaria a 99% por volta de 2028–2029. Pela régua do SINISA, ela
+  está em 89,5% e precisaria crescer o dobro do ritmo histórico. O esgoto ficou praticamente parado entre 2022
+  e 2024 (76,4% para 76,5%). A partir de 2024, chegar a 90% exige cerca de 1,4 p.p./ano, acima do ritmo
+  recente (1,34). Ainda não separei quanto disso é a troca da estimativa de população do IBGE (11,44 mi para
+  11,81 mi). O tratamento precisaria de cerca de 1,3 p.p./ano e vem crescendo 0,75.
+- **Pergunta 4:** as perdas estão paradas em 33–35% há 10 anos. Como a produção cresceu, o volume perdido
+  subiu de 256 para 315 milhões de m³/ano (+23%). Para chegar a 25% em 2033, seria preciso reduzir cerca de
+  0,9 p.p. por ano, algo que não aconteceu em nenhum ano da série.
+- Projeção por reta: é a leitura literal de "no ritmo atual". Para água e esgoto ela tende a ser otimista,
+  porque o avanço desacelera perto de 100%.
