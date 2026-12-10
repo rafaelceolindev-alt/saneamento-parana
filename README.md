@@ -47,3 +47,33 @@ O Trata Brasil chama essa mesma edição de "SINISA 2024", pelo ano dos dados.
 - Investimento: os valores anuais de Curitiba no Trata Brasil (Quadro 41) **não batem** com
   `investimento_total_prestador` da Base dos Dados, e a razão entre eles não é constante. Ainda não sei
   por quê. Isso precisa ser resolvido antes da pergunta 5.
+
+## Paraná x Ranking do Trata Brasil 2026 (`sql/05_comparacao_trata_brasil.sql`)
+
+Dados do SINISA (ano de ref. 2024). O cálculo segue a metodologia do ranking: municípios sem rede de esgoto
+entram com zero, e as perdas descontam a água transferida entre municípios. Com essas regras, o PR bate com o
+consolidado oficial do SINISA em água (89,5%), tratamento (77,6%) e perdas (33,4%).
+
+| Recorte | Água total | Esgoto total | Tratamento | Perdas distrib. | Perdas L/lig/dia | Invest. R$/hab* |
+|---|---|---|---|---|---|---|
+| PR, 397 municípios | 89,5% | 76,5% | 77,6% | 33,4% | 227 | 167 |
+| PR, 7 do ranking | 97,4% | 97,8% | 97,6% | 36,4% | 323 | 160 |
+| PR, demais 390 | 85,1% | 64,7% | 63,8% | 31,1% | 180 | 171 |
+| Brasil (ranking) | 84,1% | 56,7% | 51,8% | 39,5% | 349 | 137 |
+
+\* Investimento: no PR, só o do prestador em 2024 (GFI2024 + GFI2124). No Brasil, o valor do ranking inclui
+também município e estado, a preços de jun/2024. A comparação é aproximada.
+
+- **Os 7 municípios do ranking não representam o estado.** No esgoto, ficam 33 pontos acima dos outros
+  390 municípios. A boa posição do PR no ranking (6 dos 20 primeiros) reflete as cidades grandes.
+- **Esgoto (pergunta 2):** 43 municípios atingem 90%, e eles concentram 50% da população. Outros 155
+  municípios (7,8% da população) não informam rede de esgoto.
+- **Perdas (pergunta 4):** a conclusão do ranking de que as perdas estão "muito acima de 25%" vale para o PR
+  também (33,4%), embora o estado fique abaixo do Brasil. Nas 7 cidades grandes as perdas são maiores que no
+  resto do estado.
+- **Sanepar x autarquias (pergunta 3):** o ranking não ajuda aqui, porque os 7 municípios do PR são todos da
+  Sanepar. O porte pesa mais que o prestador: nos dois grupos, o município típico com menos de 20 mil
+  habitantes não tem rede de esgoto. As autarquias são poucas (41 municípios) e 10 delas declaram investimento
+  zero em água. Comparar investimento entre os grupos não é confiável.
+- **Água ≥ 99%:** só 22 municípios no total, mas 327 no urbano. É o mesmo efeito da rede pública urbana já
+  visto na quebra de série.
