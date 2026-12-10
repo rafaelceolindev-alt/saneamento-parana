@@ -1,0 +1,380 @@
+modulo,tabela,codigo,descricao,unidade
+agua,indicadores,IAG0001,Atendimento da população total com rede de abastecimento de água,Percentual
+agua,indicadores,IAG0002,Atendimento da população urbana com rede de abastecimento de água,Percentual
+agua,indicadores,IAG0003,Atendimento da população rural com rede de abastecimento de água,Percentual
+agua,indicadores,IAG0004,Atendimento dos domicílios totais com rede de abastecimento de água,Percentual
+agua,indicadores,IAG0005,Atendimento dos domicílios urbanos com rede de abastecimento de água,Percentual
+agua,indicadores,IAG0006,Atendimento dos domicílios rurais com rede de abastecimento de água,Percentual
+agua,indicadores,IAG1001,Extensão de rede de distribuição de água por ligação,m/ligação
+agua,indicadores,IAG1002,Densidade de economias de água por ligação,econ./ligação
+agua,indicadores,IAG1003,Incidência da hidrometração de água,Percentual
+agua,indicadores,IAG1004,Incidência das economias residenciais ativas de água,Percentual
+agua,indicadores,IAG2001,Micromedição de água em relação ao volume disponibilizado para distribuição,Percentual
+agua,indicadores,IAG2002,Micromedição do volume de água consumido,Percentual
+agua,indicadores,IAG2003,Macromedição do volume de água de entrada no sistema de distribuição,Percentual
+agua,indicadores,IAG2004,Consumo micromedido de água por economia,m³/economia/mês
+agua,indicadores,IAG2005,Consumo de água faturado por economia,m³/economia/mês
+agua,indicadores,IAG2006,Consumo total médio per capita de água,l/hab/dia
+agua,indicadores,IAG2007,Consumo residencial médio per capita de água,l/hab/dia
+agua,indicadores,IAG2008,Volume de água disponibilizado para distribuição por economia,m³/economia/mês
+agua,indicadores,IAG2009,Consumo total médio de água por economia,m³/economia/mês
+agua,indicadores,IAG2010,Consumo de água em relação ao volume disponibilizado para distribuição,Percentual
+agua,indicadores,IAG2011,Volume faturado de água em relação ao volume de entrada no sistema de distribuição,Percentual
+agua,indicadores,IAG2012,Perdas de faturamento de água,Percentual
+agua,indicadores,IAG2013,Perdas totais de água na distribuição,Percentual
+agua,indicadores,IAG2014,Perdas totais lineares de água na rede de distribuição,m³/km/dia
+agua,indicadores,IAG2015,Perdas totais de água por ligação,l/lig/dia
+agua,indicadores,IAG2016,Incidência de ligações de água setorizadas,Percentual
+agua,indicadores,IAG2023,Consumo médio de energia elétrica no serviço de abastecimento de água,KWh/m³
+agua,indicadores,IAG3001,Economias ativas de água atingidas por paralisações,economias/paralisação
+agua,indicadores,IAG3002,Economias ativas de água atingidas por interrupções sistemáticas,economias/interrupção sistemática
+agua,indicadores,IAG3003,Tempo médio de reparo de vazamentos de água,horas/reparo
+agua,indicadores,IAG3004,Duração média das paralisações,horas/paralisação
+agua,indicadores,IAG3005,Duração média das interrupções sistemáticas,horas/interrupção sistemática
+agua,indicadores,IAG3006,Incidência de pedidos de ligações de água executados,Percentual
+agua,indicadores,IAG3007,Incidência de economias atingidas por intermitências,Percentual
+agua,indicadores,IAG3008,Reclamações de falta de água e vazamentos água por economia,Percentual
+agua,indicadores,IFA0001,Produtividade do pessoal total no serviço de abastecimento de água,ligações/empregado
+agua,indicadores,IFA0002,Participação do pessoal próprio no serviço de abastecimento de água,percentual
+agua,indicadores,IFA1001,Receita operacional direta média de usuários de água,R$/m³
+agua,indicadores,IFA1002,Receita operacional direta total média de água,R$/m³
+agua,indicadores,IFA1003,Participação da receita operacional indireta na receita operacional total de água,percentual
+agua,indicadores,IFA1004,Evasão de receitas do serviço de água,percentual
+agua,indicadores,IFA1005,Dias de faturamento comprometidos com contas a receber de água,dias
+agua,indicadores,IFA2001,Desempenho financeiro do serviço de abastecimento de água,Percentual
+agua,indicadores,IFA2002,Despesa total média de água incluindo tributos,R$/m³
+agua,indicadores,IFA2003,Despesa total média de água não incluindo tributos,R$/m³
+agua,indicadores,IFA2004,Despesa de exploração média de água,R$/m³
+agua,indicadores,IFA2005,Despesa de exploração média de água por economia ativa,R$/economia.ano
+agua,indicadores,IFA2006,Despesa média com pessoal próprio do serviço de abastecimento de água,R$/empregado.ano
+agua,indicadores,IFA2007,Despesa média de energia elétrica do serviço de abastecimento de água,R$/KWh
+agua,indicadores,IFA2008,Incidência da despesa de pessoal próprio nas despesas de exploração de água,Percentual
+agua,indicadores,IFA2009,Incidência da despesa de pessoal total nas despesas de exploração de água,Percentual
+agua,indicadores,IFA2010,Incidência da despesa de energia elétrica nas despesas de exploração de água,Percentual
+agua,indicadores,IFA2011,Margem da despesa de exploração de água,Percentual
+agua,indicadores,IFA2012,Margem da despesa com pessoal próprio do serviço de abastecimento de água,Percentual
+agua,indicadores,IFA2013,Margem da despesa com pessoal total do serviço de abastecimento de água,Percentual
+agua,indicadores,IFA2014,Margem da despesa com serviço da dívida de água,Percentual
+agua,indicadores,IFA2016,Suficiência de caixa do serviço de abastecimento de água,Percentual
+agua,info_tecnica,DFE0001,População Total Residente,Habitantes
+agua,info_tecnica,DFE0002,População Urbana Residente,Habitantes
+agua,info_tecnica,DFE0003,População Rural Residente,Habitantes
+agua,info_tecnica,CAD2001,Área de atuação do prestador no município,
+agua,info_tecnica,CAD2002,Forma de prestação,
+agua,info_tecnica,CAD2002A,Especifique,
+agua,info_tecnica,CAD2003,Atividades abrangidas para Abastecimento de Água,
+agua,info_tecnica,CAD2004,Instrumento de delegação da prestação,
+agua,info_tecnica,CAD2004A,Especifique,
+agua,info_tecnica,CAD2005,Data de início da prestação do serviço,
+agua,info_tecnica,CAD2006,Data de término da prestação do serviço,
+agua,info_tecnica,GTA0019,População total atendida com abastecimento de água,Habitantes
+agua,info_tecnica,GTA0001,População urbana atendida com rede de abastecimento de água,Habitantes
+agua,info_tecnica,GTA0002,População rural atendida com rede de abastecimento de água,Habitantes
+agua,info_tecnica,GTA0003,Quantidade de ligações ativas de água,Ligações
+agua,info_tecnica,GTA0004,Quantidade de ligações ativas de água micromedidas,Ligações
+agua,info_tecnica,GTA0005,Quantidade de ligações inativas de água,Ligações
+agua,info_tecnica,GTA0006,Quantidade de ligações totais setorizadas de água,Ligações
+agua,info_tecnica,GTA0007,Conexões factíveis de água,Imóveis
+agua,info_tecnica,GTA0008,Quantidade de economias urbanas ativas de água,economias
+agua,info_tecnica,GTA0009,Quantidade de economias urbanas residenciais ativas de água,economias
+agua,info_tecnica,GTA0010,Quantidade de economias ativas de água micromedidas,economias
+agua,info_tecnica,GTA0011,Quantidade de economias residenciais ativas de água micromedidas,economias
+agua,info_tecnica,GTA0012,Quantidade de economias inativas de água,economias
+agua,info_tecnica,GTA0013,Quantidade de economias urbanas residenciais inativas de água,economias
+agua,info_tecnica,GTA0014,Quantidade de economias factíveis de água,economias
+agua,info_tecnica,GTA0015,Quantidade de economias rurais ativas de água,economias
+agua,info_tecnica,GTA0016,Quantidade de economias rurais residenciais ativas de água,economias
+agua,info_tecnica,GTA0017,Quantidade de economias rurais residenciais inativas de água,economias
+agua,info_tecnica,GTA0018,Quantidade de domicílios na área de abrangência do Prestador do serviço de abastecimento de água,economias
+agua,info_tecnica,GTA0999,"Observações, esclarecimentos ou sugestões",
+agua,info_tecnica,GTA1001,Volume de água produzido,1.000 m³/ano
+agua,info_tecnica,GTA1002,Volume de água tratada em ETAs,1.000 m³/ano
+agua,info_tecnica,GTA1003,Volume de água tratada por simples desinfecção,1.000 m³/ano
+agua,info_tecnica,GTA1004,Volume de água fluoretada,1.000 m³/ano
+agua,info_tecnica,GTA1005,Volume de água macromedido,1.000 m³/ano
+agua,info_tecnica,GTA1009,Volume de água tratada importado,1.000 m³/ano
+agua,info_tecnica,GTA1016,Volume de água tratada importado macromedido,1.000 m³/ano
+agua,info_tecnica,GTA1014,Volume de entrada no subsistema de distribuição de água,1.000 m³/ano
+agua,info_tecnica,GTA1101,Extensão de adutoras e subadutoras de água bruta,Km
+agua,info_tecnica,GTA1102,Extensão de rede de distribuição de água,Km
+agua,info_tecnica,GTA1103,Extensão média dos ramais prediais da rede de distribuição de água,m
+agua,info_tecnica,GTA1203,Volume de água tratada exportado,1.000 m³/ano
+agua,info_tecnica,GTA1225,Volume de água tratada exportado macromedido,1.000 m³/ano
+agua,info_tecnica,GTA1204,Volume de água de uso operacional,1.000 m³/ano
+agua,info_tecnica,GTA1205,Volume de água de uso emergencial,1.000 m³/ano
+agua,info_tecnica,GTA1206,Volume de água de uso social,1.000 m³/ano
+agua,info_tecnica,GTA1207,Volume de água autorizado não faturado,1.000 m³/ano
+agua,info_tecnica,GTA1208,Capacidade útil total de reservação na rede de distribuição,m³
+agua,info_tecnica,GTA1209,Volume consumido nas economias residenciais ativas de água,1.000 m³/ano
+agua,info_tecnica,GTA1210,Volume consumido nas economias não residenciais ativas de água,1.000 m³/ano
+agua,info_tecnica,GTA1211,Volume de água consumido,1.000 m³/ano
+agua,info_tecnica,GTA1212,Volume micromedido nas economias residenciais ativas de água,1.000 m³/ano
+agua,info_tecnica,GTA1213,Volume micromedido nas economias não residenciais ativas de água,1.000 m³/ano
+agua,info_tecnica,GTA1214,Volume de água micromedido,1.000 m³/ano
+agua,info_tecnica,GTA1215,Volume de água submedido por imprecisão,1.000 m³/ano
+agua,info_tecnica,GTA1216,Volume de consumo de água não autorizado,1.000 m³/ano
+agua,info_tecnica,GTA1217,Volume de perdas aparentes de água,1.000 m³/ano
+agua,info_tecnica,GTA1218,Volume de perdas reais de água,1.000 m³/ano
+agua,info_tecnica,GTA1219,Volume de água faturado nas economias residenciais ativas de água,1.000 m³/ano
+agua,info_tecnica,GTA1220,Volume de água exportado isento de faturamento,1.000 m³/ano
+agua,info_tecnica,GTA1221,Volume total de água faturado,1.000 m³/ano
+agua,info_tecnica,GTA1301,Consumo total de energia elétrica no serviço de abastecimento água,1.000 kwh/ano
+agua,info_tecnica,GTA1999,"Observações, esclarecimentos ou sugestões",
+agua,info_tecnica,GTA3001,Quantidade de paralisações com falta de água,paralisações/ano
+agua,info_tecnica,GTA3002,Quantidade de economias ativas atingidas por paralisações,economias/ano
+agua,info_tecnica,GTA3007,Total de duração das paralisações,horas/ano
+agua,info_tecnica,GTA3003,"Quantidade de interrupções sistemáticas, resultando em racionamento ou rodízio",interrupções/ano
+agua,info_tecnica,GTA3004,Principais motivos de interrupções sistemáticas,
+agua,info_tecnica,GTA3004A,Outro,
+agua,info_tecnica,GTA3005,Quantidade de economias ativas atingidas por interrupções sistemáticas,economias/ano
+agua,info_tecnica,GTA3008,Total de duração das interrupções sistemáticas,horas/ano
+agua,info_tecnica,GTA3006,Quantidade de dias que o sistema ficou em colapso,dias/ano
+agua,info_tecnica,GTA3101,Quantidade de reclamações recebidas por falta de água,reclamações/ano
+agua,info_tecnica,GTA3102,Quantidade de reclamações recebidas sobre vazamentos no sistema de distribuição,reclamações/ano
+agua,info_tecnica,GTA3103,Quantidade de vazamentos de água reparados no sistema de distribuição,ocorrências/ano
+agua,info_tecnica,GTA3104,Tempo total de reparos de vazamentos,horas/ano
+agua,info_tecnica,GTA3106,Quantidade de pedidos de ligação de água recebidos,pedidos/ano
+agua,info_tecnica,GTA3107,Quantidade de pedidos de ligação de água executados,ligações/ano
+agua,info_tecnica,GTA3109,Existe ouvidoria ou central de atendimento ao cidadão para recebimento de reclamações ou manifestações sobre os serviços de abastecimento de água?,
+agua,info_tecnica,GTA3999,"Observações, esclarecimentos ou sugestões",
+agua,info_financeira,GFI1001,Receita operacional direta de usuários de água,R$/mês
+agua,info_financeira,GFI1002,Receita operacional direta de água exportada,R$/mês
+agua,info_financeira,GFI1003,Receita operacional direta total de água,R$/mês
+agua,info_financeira,GFI1004,Receita operacional indireta de água,R$/mês
+agua,info_financeira,GFI1005,Receita operacional total (direta + indireta) de água,R$/mês
+agua,info_financeira,GFI1006,Arrecadação de receitas total de água,R$/mês
+agua,info_financeira,GFI1007,Contas a receber total de água,R$/mês
+agua,info_financeira,GFI1008,O prestador de serviços tem em sua estrutura tarifária cobrança de tarifa mínima de água?,
+agua,info_financeira,GFI1009,Há cobrança diferenciada de tarifa mínima para economias residenciais micromedidas e não micromedidas?,
+agua,info_financeira,GFI1010,"Para as economias residenciais micromedidas, qual o volume máximo adotado para fins de tarifação e enquadramento na tarifa mínima?",
+agua,info_financeira,GFI1010A,Outros (Especifique),
+agua,info_financeira,GFI1011,Quantas economias residenciais micromedidas são contempladas com a tarifa mínima?,economias
+agua,info_financeira,GFI1012,Qual o valor da tarifa mínima praticada para as economias residenciais micromedidas?,R$/mês
+agua,info_financeira,GFI1013,"Para as economias residenciais não micromedidas, qual o volume máximo adotado para fins de tarifação e enquadramento na tarifa mínima?",
+agua,info_financeira,GFI1013A,Outros (Especifique),m³
+agua,info_financeira,GFI1014,Qual a quantidade de economias residenciais não micromedidas contempladas com a tarifa mínima?,economias
+agua,info_financeira,GFI1015,Qual o valor da tarifa mínima praticada para as economias residenciais não micromedidas?,R$/mês
+agua,info_financeira,GFI1016,"Para as economias residenciais, qual o volume máximo adotado para fins de tarifação e enquadramento na tarifa mínima?",
+agua,info_financeira,GFI1016A,Outros (especifique),m³
+agua,info_financeira,GFI1017,Quantas economias residenciais são contempladas com a tarifa mínima?,economias
+agua,info_financeira,GFI1018,Qual o valor da tarifa mínima praticada para as economias residenciais?,R$/mês
+agua,info_financeira,GFI1019,O prestador de serviços tem em sua estrutura tarifária cobrança de tarifa social de água?,
+agua,info_financeira,GFI1020,"A tarifa social é regulamentada por alguma lei, decreto, resolução ou outro instrumento formal?",
+agua,info_financeira,GFI1021,"Qual o tipo, número e ano da legislação que regulamenta a tarifa social adotada?",
+agua,info_financeira,GFI1022,Existe volume máximo de consumo predeterminado pelo prestador para fins de tarifa social?,
+agua,info_financeira,GFI1023,Os descontos oferecidos via tarifa social variam em função da faixa de consumo?,
+agua,info_financeira,GFI1024,Qual o volume mensal mínimo de água consumida para o qual se oferece desconto em relação à tarifa normal?,m³/mês
+agua,info_financeira,GFI1025,Qual o volume mensal máximo de água consumida para o qual se oferece desconto em relação à tarifa normal?,m³/mês
+agua,info_financeira,GFI1026,O domicílio deve apresentar características construtivas determinadas para enquadramento na tarifa social?,
+agua,info_financeira,GFI1027,Os descontos oferecidos via tarifa social variam em função das características construtivas?,
+agua,info_financeira,GFI1028,O domicílio deve estar localizado em determinados locais característicos para enquadramento na tarifa social?,
+agua,info_financeira,GFI1029,Os descontos oferecidos via tarifa social variam em função da localização da residência?,
+agua,info_financeira,GFI1030,O consumidor deve estar inscrito no Cadastro Único para programas sociais - CadÚnico - para enquadramento na tarifa social? (Opção válida para os não beneficiários do Bolsa Família),
+agua,info_financeira,GFI1031,O consumidor deve ser beneficiário do Bolsa Família para enquadramento na tarifa social?,
+agua,info_financeira,GFI1032,O consumidor deve estar inscrito em programas sociais estaduais ou municipais ou em outros registros administrativos estaduais ou municipais para enquadramento na tarifa social?,
+agua,info_financeira,GFI1033,O consumidor deve comprovar rendimento junto ao prestador de serviços para enquadramento na tarifa social?,
+agua,info_financeira,GFI1034,O consumidor deve possuir ligação de energia elétrica monofásica e consumo mensal (média anual) dentro de limite instituído pelo prestador para enquadramento na tarifa social?,
+agua,info_financeira,GFI1035,Outros critérios para enquadramento na tarifa social,
+agua,info_financeira,GFI1036,Quantas economias residenciais são contempladas com a tarifa social?,economias
+agua,info_financeira,GFI1037,Qual o valor médio da tarifa social praticado para as economias residenciais?,R$/mês
+agua,info_financeira,GFI1099,"Observações, esclarecimentos ou sugestões",
+agua,info_financeira,GFI2001,Despesa com pessoal próprio do serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2002,Despesa com pessoal terceirizado do serviço de abastecimento de água,R$ / ano
+agua,info_financeira,GFI2003,Despesa com produtos químicos do serviço de abastecimento de água,R$ / ano
+agua,info_financeira,GFI2004,Despesa com energia elétrica do serviço de abastecimento de água,R$ / ano
+agua,info_financeira,GFI2005,Despesa com água importada do serviço de abastecimento de água,R$ / ano
+agua,info_financeira,GFI2006,Despesas fiscais ou tributárias computadas na DEX do serviço de abastecimento de água,R$ / ano
+agua,info_financeira,GFI2007,Outras despesas de exploração do serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2008,Total de despesas de exploração (DEX) do serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2009,"Despesas com juros e encargos do serviço da dívida, exceto variações monetária e cambial do serviço de abastecimento de água",R$/ano
+agua,info_financeira,GFI2010,Despesa com variações monetárias e cambiais das dívidas do serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2011,Despesas com amortizações do serviço da dívida de abastecimento de água,R$/ano
+agua,info_financeira,GFI2012,Despesas totais com o serviço da dívida de abastecimento de água,R$/ano
+agua,info_financeira,GFI2016,"Despesas com depreciação, amortização do ativo intangível e provisão para devedores duvidosos do serviço de abastecimento de água",R$/ano
+agua,info_financeira,GFI2017,Despesas fiscais ou tributárias não computadas na DEX do serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2018,Despesas financeiras e de capital totais do serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2019,Outras despesas do serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2020,Despesas totais com o serviço (DTS) de abastecimento de água,R$/ano
+agua,info_financeira,GFI2021,Investimento com recursos próprios realizado pelo prestador para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2022,Investimento com recursos onerosos realizado pelo prestador para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2023,Investimento com recursos não onerosos realizado pelo prestador para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2024,Investimento total realizado pelo prestador para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2025,Investimento realizado pelo prestador destinado à reposição de infraestrutura de captação ou tratamento de água,R$/ano
+agua,info_financeira,GFI2026,Investimento realizado pelo prestador destinado à ampliação da capacidade de captação ou de tratamento de água,R$/ano
+agua,info_financeira,GFI2027,Investimento realizado pelo prestador destinado à captação ou ao tratamento de água,R$/ano
+agua,info_financeira,GFI2028,Investimento realizado pelo prestador destinado à reposição de infraestrutura de distribuição de água,R$/ano
+agua,info_financeira,GFI2029,Investimento realizado pelo prestador destinado à ampliação da distribuição de água,R$/ano
+agua,info_financeira,GFI2030,Investimento realizado pelo prestador destinado à distribuição de água,R$/ano
+agua,info_financeira,GFI2031,Investimento realizado pelo prestador destinado a outras aplicações no sistema de abastecimento de água,R$/ano
+agua,info_financeira,GFI2032,Despesas capitalizáveis realizadas pelo prestador para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2033,Investimento com recursos próprios realizado pelo Estado para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2034,Investimento com recursos onerosos realizado pelo Estado para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2035,Investimento com recursos não onerosos realizado pelo Estado para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2036,Investimento total realizado pelo Estado para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2037,Investimento realizado pelo Estado destinado à reposição de infraestrutura de captação ou tratamento de água,R$/ano
+agua,info_financeira,GFI2038,Investimento realizado pelo Estado destinado à ampliação da capacidade de captação ou tratamento de água,R$/ano
+agua,info_financeira,GFI2039,Investimento realizado pelo Estado destinado à captação ou ao tratamento de água,R$/ano
+agua,info_financeira,GFI2040,Investimento realizado pelo Estado destinado à reposição de infraestrutura de distribuição de água,R$/ano
+agua,info_financeira,GFI2041,Investimento realizado pelo Estado destinado à ampliação da distribuição de água,R$/ano
+agua,info_financeira,GFI2042,Investimento realizado pelo Estado destinado à distribuição de água,R$/ano
+agua,info_financeira,GFI2043,Investimento realizado pelo Estado destinado a outras aplicações no sistema de abastecimento de água,R$/ano
+agua,info_financeira,GFI2044,Despesas capitalizáveis realizadas pelo Estado para o serviço de abastecimento de água,R$/ano
+agua,info_financeira,GFI2045,Quantidade de pessoal próprio do serviço de abastecimento de água,Pessoas
+agua,info_financeira,GFI2046,Quantidade de pessoal terceirizado do serviço de abastecimento de água,Pessoas
+agua,info_financeira,GFI2047,Quantidade total de pessoal do serviço de abastecimento de água,Pessoas
+agua,info_financeira,GFI2099,"Observações, esclarecimentos ou sugestões",
+esgoto,indicadores,IES0001,Atendimento da população total com rede coletora de esgoto,Percentual
+esgoto,indicadores,IES0002,Atendimento da população urbana com rede coletora de esgoto,Percentual
+esgoto,indicadores,IES0003,Atendimento da população rural com rede coletora de esgoto,Percentual
+esgoto,indicadores,IES0004,Atendimento dos domicílios totais com rede coletora de esgoto,Percentual
+esgoto,indicadores,IES0005,Atendimento dos domicílios urbanos com rede coletora de esgoto,Percentual
+esgoto,indicadores,IES0006,Atendimento dos domicílios rurais com rede coletora de esgoto,Percentual
+esgoto,indicadores,IES0007,Atendimento dos domicílios totais com coleta e tratamento de esgoto,Percentual
+esgoto,indicadores,IES0008,Atendimento dos domicílios urbanos com coleta e tratamento de esgoto,Percentual
+esgoto,indicadores,IES0009,Atendimento dos domicílios rurais com coleta e tratamento de esgoto,Percentual
+esgoto,indicadores,IES1001,Extensão de rede de esgoto por ligação,m/ligação
+esgoto,indicadores,IES1002,Densidade de economias de esgoto por ligação,econ./ligação
+esgoto,indicadores,IES1003,Incidência das economias residenciais ativas com coleta de esgoto,Percentual
+esgoto,indicadores,IES1004,Incidência das economias residenciais ativas com tratamento de esgoto,Percentual
+esgoto,indicadores,IES2002,Esgoto coletado referido à água consumida,Percentual
+esgoto,indicadores,IES2003,Esgoto tratado referido à água consumida,Percentual
+esgoto,indicadores,IES2004,Esgoto tratado referido ao esgoto coletado,Percentual
+esgoto,indicadores,IES2005,Consumo médio de energia elétrica no serviço de esgotamento sanitário,KWh/m³
+esgoto,indicadores,IES3001,Extravasamentos de esgoto reparados por extensão de rede,extravasamentos/km
+esgoto,indicadores,IES3002,Tempo médio para reparo de extravasamentos de esgoto,horas/reparo
+esgoto,indicadores,IES3003,Extravasamentos de esgoto reparados por reclamação,extravasamentos/reclamação
+esgoto,indicadores,IFE0001,Produtividade do pessoal total no serviço de esgotamento sanitário,ligações/empregado
+esgoto,indicadores,IFE0002,Participação do pessoal próprio no serviço de esgotamento sanitário,percentual
+esgoto,indicadores,IFE1001,Receita operacional direta média de usuários de esgoto,R$/m³
+esgoto,indicadores,IFE1002,Receita operacional direta total média de esgoto,R$/m³
+esgoto,indicadores,IFE1003,Participação da receita operacional indireta na receita operacional total de esgoto,Percentual
+esgoto,indicadores,IFE1004,Evasão de receitas do serviço de esgoto,Percentual
+esgoto,indicadores,IFE1005,Dias de faturamento comprometidos com contas a receber de esgoto,dias
+esgoto,indicadores,IFE2001,Desempenho financeiro do serviço de esgotamento sanitário,Percentual
+esgoto,indicadores,IFE2002,Despesa total média de esgoto incluindo tributos,R$/m³
+esgoto,indicadores,IFE2003,Despesa total média de esgoto não incluindo tributos,R$/m³
+esgoto,indicadores,IFE2004,Despesa de exploração média de esgoto,R$/m³
+esgoto,indicadores,IFE2005,Despesa de exploração média de esgoto por economia ativa,R$/economia/ano
+esgoto,indicadores,IFE2006,Despesa média com pessoal próprio do serviço de esgotamento sanitário,R$/empregado/ano
+esgoto,indicadores,IFE2007,Despesa média de energia elétrica do serviço de esgotamento sanitário,R$/KWh
+esgoto,indicadores,IFE2008,Incidência da despesa de pessoal próprio nas despesas de exploração de esgoto,Percentual
+esgoto,indicadores,IFE2009,Incidência da despesa de pessoal total nas despesas de exploração de esgoto,Percentual
+esgoto,indicadores,IFE2010,Incidência da despesa de energia elétrica nas despesas de exploração de esgoto,Percentual
+esgoto,indicadores,IFE2011,Margem da despesa de exploração de esgoto,Percentual
+esgoto,indicadores,IFE2012,Margem da despesa com pessoal próprio do serviço de esgotamento sanitário,Percentual
+esgoto,indicadores,IFE2013,Margem da despesa com pessoal total do serviço de esgotamento sanitário,Percentual
+esgoto,indicadores,IFE2014,Margem da despesa com serviço da dívida de esgoto,Percentual
+esgoto,indicadores,IFE2016,Suficiência de caixa do serviço de esgotamento sanitário,Percentual
+esgoto,info_tecnica,DFE0001,População Total Residente,Habitantes
+esgoto,info_tecnica,DFE0002,População Urbana Residente,Habitantes
+esgoto,info_tecnica,DFE0003,População Rural Residente,Habitantes
+esgoto,info_tecnica,CAD2101,Área de atuação do prestador no município,
+esgoto,info_tecnica,CAD2102,Forma de prestação,
+esgoto,info_tecnica,CAD2102A,Especifique,
+esgoto,info_tecnica,CAD2103,Atividades abrangidas para Esgotamento Sanitário,
+esgoto,info_tecnica,CAD2104,Instrumento de delegação da prestação do serviço,
+esgoto,info_tecnica,CAD2104A,Especifique,
+esgoto,info_tecnica,CAD2105,Data de início da prestação do serviço,
+esgoto,info_tecnica,CAD2106,Data de término da prestação do serviço,
+esgoto,info_tecnica,GTE0023,População total atendida com esgotamento sanitário,Habitantes
+esgoto,info_tecnica,GTE0001,População urbana atendida com rede de esgotamento sanitário,Habitantes
+esgoto,info_tecnica,GTE0002,População rural atendida com rede de esgotamento sanitário,Habitantes
+esgoto,info_tecnica,GTE0003,Quantidade de ligações ativas de esgoto,Ligações
+esgoto,info_tecnica,GTE0004,Quantidade de ligações inativas de esgoto,Ligações
+esgoto,info_tecnica,GTE0005,Conexões factíveis de esgoto,Imóveis
+esgoto,info_tecnica,GTE0006,Quantidade de economias urbanas ativas de esgoto,economias
+esgoto,info_tecnica,GTE0007,Quantidade de economias urbanas ativas com tratamento de esgoto,economias
+esgoto,info_tecnica,GTE0008,Quantidade de economias urbanas residenciais ativas de esgoto,economias
+esgoto,info_tecnica,GTE0009,Quantidade de economias urbanas residenciais ativas com tratamento de esgoto,economias
+esgoto,info_tecnica,GTE0010,Quantidade de economias inativas de esgoto,economias
+esgoto,info_tecnica,GTE0011,Quantidade de economias inativas com tratamento de esgoto,economias
+esgoto,info_tecnica,GTE0012,Quantidade de economias urbanas residenciais inativas de esgoto,economias
+esgoto,info_tecnica,GTE0013,Quantidade de economias urbanas residenciais inativas com tratamento de esgoto,economias
+esgoto,info_tecnica,GTE0014,Quantidade de economias factíveis de esgoto,economias
+esgoto,info_tecnica,GTE0015,Quantidade de economias factíveis com tratamento de esgoto,economias
+esgoto,info_tecnica,GTE0016,Quantidade de economias rurais ativas de esgoto,economias
+esgoto,info_tecnica,GTE0017,Quantidade de economias rurais ativas com tratamento de esgoto,economias
+esgoto,info_tecnica,GTE0018,Quantidade de economias rurais residenciais ativas de esgoto,economias
+esgoto,info_tecnica,GTE0019,Quantidade de economias rurais residenciais ativas com tratamento de esgoto,economias
+esgoto,info_tecnica,GTE0020,Quantidade de economias rurais residenciais inativas de esgoto,economias
+esgoto,info_tecnica,GTE0021,Quantidade de economias rurais residenciais inativas com tratamento de esgoto,economias
+esgoto,info_tecnica,GTE0022,Quantidade de domicílios na área de abrangência do prestador do serviço de esgotamento sanitário,economias
+esgoto,info_tecnica,GTE0099,"Observações, esclarecimentos ou sugestões",
+esgoto,info_tecnica,GTE1001,Extensão da rede pública de esgotamento sanitário,km
+esgoto,info_tecnica,GTE1002,Volume total de esgoto coletado,1.000 m³/ano
+esgoto,info_tecnica,GTE1003,Volume de esgoto coletado nas economias residenciais,1.000 m³/ano
+esgoto,info_tecnica,GTE1006,Volume total de esgoto faturado,1.000 m³/ano
+esgoto,info_tecnica,GTE1007,Volume de esgoto faturado nas economias residenciais,1.000 m³/ano
+esgoto,info_tecnica,GTE1008,Volume total de esgoto bruto exportado,1.000 m³/ano
+esgoto,info_tecnica,GTE1009,Volume total de esgoto bruto importado,1.000 m³/ano
+esgoto,info_tecnica,GTE1013,Volume de esgoto bruto exportado para tratamento,1.000 m³/ano
+esgoto,info_tecnica,GTE1014,Volume total de esgoto tratado,1.000 m³/ano
+esgoto,info_tecnica,GTE1015,Volume total de esgoto bruto importado para tratamento,1.000 m³/ano
+esgoto,info_tecnica,GTE1016,Consumo total de energia elétrica no sistema de esgotamento sanitário,1.000 m³/ano
+esgoto,info_tecnica,GTE1099,"Observações, esclarecimentos ou sugestões",
+esgoto,info_tecnica,GTE3001,Quantidade de reclamações de extravasamentos de esgoto,reclamações/ano
+esgoto,info_tecnica,GTE3002,Quantidade de extravasamentos de esgoto reparados,reparos/ano
+esgoto,info_tecnica,GTE3003,Principal motivo de extravasamentos de esgoto,
+esgoto,info_tecnica,GTE3003A,Outros (especificar),
+esgoto,info_tecnica,GTE3004,Tempo total de reparos de extravasamentos de esgoto,horas/ano
+esgoto,info_tecnica,GTE3006,Quantidade de ligações de esgoto executadas,ligações/ano
+esgoto,info_tecnica,GTE3007,Existe ouvidoria ou central de atendimento ao cidadão para recebimento de reclamações ou manifestações sobre os serviços de esgotamento sanitário?,
+esgoto,info_tecnica,GTE3101,Quais parâmetros são verificados para aferição de qualidade de efluente tratado de esgoto?,
+esgoto,info_tecnica,GTE3101A,Outros (especificar),
+esgoto,info_tecnica,GTE3199,"Observações, esclarecimentos ou sugestões",
+esgoto,info_financeira,GFI1101,Receita operacional direta de usuários de esgoto,R$/ano
+esgoto,info_financeira,GFI1102,Receita operacional direta de esgoto importado,R$/ano
+esgoto,info_financeira,GFI1103,Receita operacional direta total de esgoto,R$/ano
+esgoto,info_financeira,GFI1104,Receita operacional indireta de esgoto,R$/ano
+esgoto,info_financeira,GFI1105,Receita operacional total (direta + indireta) de esgoto,R$/ano
+esgoto,info_financeira,GFI1106,Arrecadação de receitas total de esgoto,R$/ano
+esgoto,info_financeira,GFI1107,Contas a receber total de esgoto,R$/ano
+esgoto,info_financeira,GFI1108,O prestador cobra pelos serviços de esgotamento sanitário?,
+esgoto,info_financeira,GFI1109,Tipo e forma de cobrança adotada pela prestação de serviço de esgotamento sanitário,
+esgoto,info_financeira,GFI1109A,Outro tipo e forma de cobrança adotada pela prestação de serviço de esgotamento sanitário,
+esgoto,info_financeira,GFI1199,"Observações, esclarecimentos ou sugestões",
+esgoto,info_financeira,GFI2101,Despesa com pessoal próprio do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2102,Despesa com pessoal terceirizado do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2103,Despesa com produtos químicos do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2104,Despesa com energia elétrica do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2105,Despesa com esgoto exportado do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2106,Despesas fiscais ou tributárias computadas na DEX do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2107,Outras despesas de exploração do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2108,Total de despesas de exploração (DEX) do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2109,"Despesas com juros e encargos do serviço da dívida, exceto variações monetária e cambial do serviço de esgotamento sanitário",R$/ano
+esgoto,info_financeira,GFI2110,Despesa com variações monetárias e cambiais das dívidas do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2111,Despesas com amortizações do serviço da dívida de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2112,Despesas totais com o serviço da dívida de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2116,"Despesas com depreciação, amortização do ativo intangível e provisão para devedores duvidosos do serviço de esgotamento sanitário",R$/ano
+esgoto,info_financeira,GFI2117,Despesas fiscais ou tributárias não computadas na DEX do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2118,Despesas financeiras e de capital totais do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2119,Outras despesas do serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2120,Despesas totais com o serviço (DTS) de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2121,Investimento com recursos próprios realizado pelo prestador para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2122,Investimento com recursos onerosos realizado pelo prestador para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2123,Investimento com recursos não onerosos realizado pelo prestador para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2124,Investimento total realizado pelo prestador para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2125,Investimento realizado pelo prestador destinado à reposição de infraestrutura de coleta e transporte de esgoto,R$/ano
+esgoto,info_financeira,GFI2126,Investimento realizado pelo prestador destinado à ampliação da coleta e transporte de esgoto,R$/ano
+esgoto,info_financeira,GFI2127,Investimento realizado pelo prestador destinado à coleta e ao transporte de esgoto,R$/ano
+esgoto,info_financeira,GFI2128,Investimento realizado pelo prestador destinado à reposição de infraestrutura de tratamento de esgoto,R$/ano
+esgoto,info_financeira,GFI2129,Investimento realizado pelo prestador destinado à ampliação da capacidade de tratamento de esgoto,R$/ano
+esgoto,info_financeira,GFI2130,Investimento realizado pelo prestador destinado ao tratamento de esgoto,R$/ano
+esgoto,info_financeira,GFI2131,Investimento realizado pelo prestador destinado a outras aplicações no sistema de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2132,Despesas capitalizáveis realizadas pelo prestador para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2133,Investimento com recursos próprios realizado pelo Estado para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2134,Investimento com recursos onerosos realizado pelo Estado para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2135,Investimento com recursos não onerosos realizado pelo Estado para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2136,Investimento total realizado pelo Estado para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2137,Investimento realizado pelo Estado destinado à reposição de infraestrutura de coleta e transporte de esgoto,R$/ano
+esgoto,info_financeira,GFI2138,Investimento realizado pelo Estado destinado à ampliação da coleta e transporte de esgoto,R$/ano
+esgoto,info_financeira,GFI2139,Investimento realizado pelo Estado destinado à coleta e ao transporte de esgoto,R$/ano
+esgoto,info_financeira,GFI2140,Investimento realizado pelo Estado destinado à reposição de infraestrutura de tratamento de esgoto,R$/ano
+esgoto,info_financeira,GFI2141,Investimento realizado pelo Estado destinado à ampliação da capacidade de tratamento de esgoto,R$/ano
+esgoto,info_financeira,GFI2142,Investimento realizado pelo Estado destinado ao tratamento de esgoto,R$/ano
+esgoto,info_financeira,GFI2143,Investimento realizado pelo Estado destinado a outras aplicações no sistema de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2144,Despesas capitalizáveis realizadas pelo Estado para o serviço de esgotamento sanitário,R$/ano
+esgoto,info_financeira,GFI2145,Quantidade de pessoal próprio do serviço de esgotamento sanitário,Pessoas
+esgoto,info_financeira,GFI2146,Quantidade de pessoal terceirizado do serviço de esgotamento sanitário,Pessoas
+esgoto,info_financeira,GFI2147,Quantidade total de pessoal do serviço de esgotamento sanitário,Pessoas
+esgoto,info_financeira,GFI2199,"Observações, esclarecimentos ou sugestões",
