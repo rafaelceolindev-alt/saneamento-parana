@@ -1,18 +1,21 @@
 # =============================================
 # 02_carga_sinisa.py
 # O que faz: Lê as planilhas da Base Municipal do SINISA 2025 (ano de referência 2024),
-#            filtra o Paraná e salva em Parquet, mais um dicionário código -> descrição.
+#            filtra uma UF (padrão: PR) ou mantém o Brasil todo, e salva em Parquet,
+#            mais um dicionário código -> descrição.
 # Fonte: Ministério das Cidades, Resultados SINISA 2025
 #   https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/resultados-sinisa-2025
 #   Arquivos: SINISA_Resultados_Ref2024.zip (água, versão retificada em 25/05/2026)
 #             SINISA_ESGOTO_Planilhas_2024.zip (esgoto, publicado em 18/12/2025)
 #   Os zips devem estar descompactados em data/raw/sinisa_2024/ (pasta fora do git).
-# Saída: data/processed/sinisa_pr_2024_<modulo>_<tabela>.parquet
+# Saída: data/processed/sinisa_<uf>_2024_<modulo>_<tabela>.parquet (uf = pr ou br)
 #        data/processed/sinisa_dicionario_2024.csv
-# Uso: python3 scripts/02_carga_sinisa.py   (requer duckdb, openpyxl, pandas)
+# Uso: python3 scripts/02_carga_sinisa.py [PR|BR]   (requer duckdb, openpyxl, pandas)
+#      BR = todos os municípios do país, sem filtro de UF.
 # =============================================
 import glob
 import os
+import sys
 
 import duckdb
 import openpyxl
@@ -47,8 +50,8 @@ ID_COLS = {
 }
 
 
-def ler_planilha(caminho):
-    """Retorna (codigos, descricoes, unidades, linhas_PR) da primeira aba."""
+def ler_planilha(caminho, uf="PR"):
+    """Retorna (codigos, descricoes, unidades, linhas) da primeira aba; uf='BR' não filtra."""
     ws = openpyxl.load_workbook(caminho, read_only=True, data_only=True).worksheets[0]
     linhas = list(ws.iter_rows(values_only=True))
     # A linha de códigos é a que começa com 'cod_IBGE'; a de descrições fica 2 acima
@@ -60,11 +63,12 @@ def ler_planilha(caminho):
     descricoes = linhas[i_desc]
     unidades = linhas[i_desc + 1] if i_desc + 1 < i_cod else [None] * len(codigos)
     i_uf = codigos.index("UF")
-    dados = [r for r in linhas[i_cod + 1:] if r[0] is not None and r[i_uf] == "PR"]
+    dados = [r for r in linhas[i_cod + 1:]
+             if r[0] is not None and (uf == "BR" or r[i_uf] == uf)]
     return codigos, descricoes, unidades, dados
 
 
-def main():
+def main(uf="PR"):
     os.makedirs(OUT, exist_ok=True)
     con = duckdb.connect()
     dicionario = []
@@ -72,7 +76,7 @@ def main():
         achados = sorted(glob.glob(os.path.join(RAW, padrao), recursive=True))
         if len(achados) != 1:
             raise SystemExit(f"Esperava 1 arquivo para {padrao}, achei {len(achados)}: {achados}")
-        codigos, descricoes, unidades, dados = ler_planilha(achados[0])
+        codigos, descricoes, unidades, dados = ler_planilha(achados[0], uf)
         # Descarta colunas sem código (sobras vazias no fim de algumas planilhas)
         manter = [j for j, c in enumerate(codigos) if c is not None]
         vazias = [j for j, c in enumerate(codigos)
@@ -103,7 +107,7 @@ def main():
                 df[col] = df[col].map(lambda v: None if v is None else str(v))
         df["id_municipio"] = df["id_municipio"].astype(int).astype(str)
         df.insert(0, "ano", 2024)
-        destino = os.path.join(OUT, f"sinisa_pr_2024_{modulo}_{tabela}.parquet")
+        destino = os.path.join(OUT, f"sinisa_{uf.lower()}_2024_{modulo}_{tabela}.parquet")
         con.register("df", df)
         con.execute(f"COPY df TO '{destino}' (FORMAT parquet)")
         con.unregister("df")
@@ -117,4 +121,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1].upper() if len(sys.argv) > 1 else "PR")
