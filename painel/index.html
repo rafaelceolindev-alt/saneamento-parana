@@ -1,0 +1,444 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .sb { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+  .sb h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; line-height: 1.2; }
+  .sb .sb-lede { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg); max-width: 68ch; }
+  .sb .sb-lede b { font-variant-numeric: tabular-nums; }
+  .sb .sb-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .sb .sb-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .sb .sb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .sb .sb-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .sb .sb-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; line-height: 1.1; }
+  .sb .sb-kpi-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .sb .sb-kpi-note b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .sb .sb-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); }
+  .sb .sb-controls label { font-size: var(--cds-font-size-body); }
+  .sb .sb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+  .sb h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .sb .sb-chart { position: relative; min-height: 360px; margin-top: var(--cds-gap-sm); }
+  .sb .sb-bars { position: relative; min-height: 520px; margin-top: var(--cds-gap-sm); }
+  .sb .sb-chart svg, .sb .sb-bars svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .sb .sb-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); min-height: 1.2em; }
+  .sb .sb-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sb .sb-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; border: 1px solid var(--color-border-line); }
+  .sb .sb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); line-height: 1.45; z-index: 2; min-width: 180px; max-width: 240px; }
+  .sb .sb-tip strong { display: block; font-size: var(--cds-font-size-body); margin-bottom: 2px; }
+  .sb .sb-tip .sb-tip-row { display: flex; justify-content: space-between; gap: var(--cds-gap-md); color: var(--cds-text-secondary); }
+  .sb .sb-tip .sb-tip-row b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .sb .sb-state { fill: var(--color-panel); stroke: var(--color-bg); stroke-width: 0.8; }
+  .sb .sb-state.is-hover { stroke: var(--color-fg); stroke-width: 1.5; }
+  .sb .sb-maplabel { font-size: 10px; fill: var(--color-fg); paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; font-family: var(--font-anthropic-sans); }
+  .sb .sb-axis text, .sb .sb-barlabel { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .sb .sb-axis path, .sb .sb-axis line { stroke: var(--cds-chart-axis); }
+  .sb .sb-gridline { stroke: var(--cds-chart-grid); }
+  .sb .sb-ref { stroke: var(--cds-chart-reference); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .sb .sb-reflabel { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .sb .sb-value { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; font-family: var(--font-anthropic-sans); }
+  .sb .sb-tablewrap { overflow-x: auto; margin-top: var(--cds-gap-sm); }
+  .sb table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+  .sb th, .sb td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sb th:first-child, .sb td:first-child, .sb th:nth-child(2), .sb td:nth-child(2) { text-align: left; }
+  .sb th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .sb tr.sb-br td { font-weight: var(--cds-font-weight-medium); }
+  .sb .sb-fail { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); padding: var(--cds-pad-lg) 0; }
+  .sb details { font-size: var(--cds-font-size-body); color: var(--color-fg); }
+  .sb details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .sb details li { margin: var(--cds-gap-xs) 0; }
+  .sb .sb-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+</style>
+
+<div class="sb" data-read lang="pt-BR">
+  <header id="topo">
+    <h1>Saneamento no Brasil: quanto falta para o Marco Legal de 2033</h1>
+    <p class="sb-lede">Em 2024, o Brasil atendia <b data-draw="lede-esgoto" data-source="estados" data-field="esgoto_pct" data-where="uf=BR" class="dash-skeleton">—</b> da população com rede de esgoto. Para chegar aos 90% exigidos até 2033, faltam <b data-draw="lede-faltam" data-source="estados" data-field="faltam_esgoto" data-where="uf=BR" class="dash-skeleton">—</b> pessoas, e só <b data-draw="lede-n" data-source="metas" data-field="esgoto" data-row="0" class="dash-skeleton">—</b> das 27 unidades da federação já cumprem essa meta.</p>
+    <p class="sb-sub">Dados de 2024 do SINISA (Ministério das Cidades), publicados em 2025. Metas do Novo Marco Legal do Saneamento (Lei 14.026/2020): 99% da população com água e 90% com coleta e tratamento de esgoto até 31/12/2033.</p>
+  </header>
+
+  <section class="sb-kpis" id="brasil" aria-label="Indicadores do Brasil">
+    <div class="sb-card" id="kpi-agua" data-embeddable>
+      <p class="sb-kpi-label">Água: população atendida</p>
+      <p class="sb-kpi-value" data-draw="kpi-agua" data-source="estados" data-field="agua_pct" data-where="uf=BR">—</p>
+      <p class="sb-kpi-note">Meta 99% · faltam <b data-draw="kpi-agua-faltam" data-source="estados" data-field="faltam_agua" data-where="uf=BR">—</b> pessoas</p>
+    </div>
+    <div class="sb-card" id="kpi-esgoto" data-embeddable>
+      <p class="sb-kpi-label">Esgoto: população com rede coletora</p>
+      <p class="sb-kpi-value" data-draw="kpi-esgoto" data-source="estados" data-field="esgoto_pct" data-where="uf=BR">—</p>
+      <p class="sb-kpi-note">Meta 90% · faltam <b data-draw="kpi-esgoto-faltam" data-source="estados" data-field="faltam_esgoto" data-where="uf=BR">—</b> pessoas</p>
+    </div>
+    <div class="sb-card" id="kpi-tratamento" data-embeddable>
+      <p class="sb-kpi-label">Esgoto tratado / água consumida</p>
+      <p class="sb-kpi-value" data-draw="kpi-tratamento" data-source="estados" data-field="tratamento_pct" data-where="uf=BR">—</p>
+      <p class="sb-kpi-note">Referência 80% · <b data-draw="kpi-trat-n" data-source="metas" data-field="tratamento" data-row="0">—</b> estados acima dela</p>
+    </div>
+    <div class="sb-card" id="kpi-perdas" data-embeddable>
+      <p class="sb-kpi-label">Perdas de água na distribuição</p>
+      <p class="sb-kpi-value" data-draw="kpi-perdas" data-source="estados" data-field="perdas_pct" data-where="uf=BR">—</p>
+      <p class="sb-kpi-note">Limite 25% · <b data-draw="kpi-perdido" data-source="estados" data-field="perdido_mi_m3" data-where="uf=BR">—</b> milhões de m³ perdidos no ano</p>
+    </div>
+  </section>
+
+  <div class="sb-controls" id="filtro">
+    <label for="sb-indicador">Indicador no mapa e no ranking</label>
+    <select class="dash-select" id="sb-indicador" aria-label="Indicador">
+      <option value="esgoto" selected>Esgoto: rede coletora (meta 90%)</option>
+      <option value="agua">Água: atendimento total (meta 99%)</option>
+      <option value="tratamento">Esgoto tratado (referência 80%)</option>
+      <option value="perdas">Perdas na distribuição (limite 25%)</option>
+    </select>
+  </div>
+
+  <div class="sb-grid">
+    <div class="sb-card" id="mapa-card" data-embeddable>
+      <h2>Distância até a meta, por estado</h2>
+      <p class="sb-sub" data-draw="mapa-sub">—</p>
+      <div class="sb-chart" data-draw="mapa" data-source="estados malha"></div>
+      <div class="sb-legend" data-draw="legenda"></div>
+    </div>
+    <div class="sb-card" id="ranking-card" data-embeddable>
+      <h2>Estados ordenados pelo tamanho do desafio</h2>
+      <p class="sb-sub" data-draw="ranking-sub">—</p>
+      <div class="sb-bars" data-draw="barras" data-source="estados"></div>
+    </div>
+  </div>
+
+  <div class="sb-card" id="tabela-card" data-embeddable>
+    <h2>Todos os estados</h2>
+    <p class="sb-sub">"Faltam" é quantas pessoas ainda precisam ser atendidas para o estado chegar à meta (99% água, 90% esgoto). Metas cumpridas considera água, esgoto e perdas.</p>
+    <div class="sb-tablewrap">
+      <table data-source="estados" data-row-key="uf">
+        <thead>
+          <tr>
+            <th data-field="nome">Estado</th>
+            <th data-field="regiao">Região</th>
+            <th data-field="agua_pct">Água %</th>
+            <th data-field="esgoto_pct">Esgoto %</th>
+            <th data-field="tratamento_pct">Tratado %</th>
+            <th data-field="perdas_pct">Perdas %</th>
+            <th data-field="faltam_agua">Faltam (água)</th>
+            <th data-field="faltam_esgoto">Faltam (esgoto)</th>
+            <th data-field="metas_cumpridas">Metas (de 3)</th>
+          </tr>
+        </thead>
+        <tbody data-draw="tabela"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <details id="metodologia">
+    <summary>Metodologia, fontes e limitações</summary>
+    <ul>
+      <li><b>Fonte:</b> SINISA 2025, ano de referência 2024 (Ministério das Cidades), planilhas da base municipal e do consolidado por UF. Contorno dos estados: malha do IBGE.</li>
+      <li><b>Universo:</b> municípios que responderam o módulo de água do SINISA (5.144 de 5.570). Municípios sem resposta ficam fora, então estados com muitos deles podem parecer melhores do que são.</li>
+      <li><b>Esgoto:</b> população atendida com rede coletora dividida pela população de todos os municípios com dados de água; quem não informou rede entra como zero. É o critério do Ranking do Saneamento 2026 (Instituto Trata Brasil / GO Associados). O consolidado oficial do SINISA exclui esses municípios e dá números maiores (Brasil: 62,3% contra 56,7%); a coluna esgoto_pct_sinisa do arquivo traz o valor oficial.</li>
+      <li><b>Tratamento:</b> esgoto tratado dividido pela água consumida (indicador IES2003). Mede volume, não pessoas; a meta legal de 90% é de coleta e tratamento da população. A referência de 80% é a usada no Ranking do Saneamento.</li>
+      <li><b>Perdas:</b> valor oficial do consolidado por UF (IAG2013). O limite de 25% é o da Portaria 490/2021, como citado pelo Ranking do Saneamento 2026.</li>
+      <li><b>Água:</b> o SINISA conta só a rede pública. Poços e outras soluções, comuns na área rural, não entram, então o atendimento total é menor que nas séries antigas do SNIS.</li>
+      <li>O total Brasil deste painel confere com o Quadro 1 do Ranking do Saneamento 2026: 84,1% água, 56,7% esgoto, 51,8% tratamento e 39,5% perdas.</li>
+    </ul>
+  </details>
+  <p class="sb-foot">Elaboração própria a partir de dados públicos. Não representa a posição de nenhuma empresa ou órgão.</p>
+</div>
+
+<script>
+  // Metas e referências escolhidas (constantes do Marco Legal e do ranking)
+  window.SB_IND = {
+    esgoto:     { col: 'esgoto_pct',     meta: 90, dir: 1,  nome: 'rede coletora de esgoto', sub: 'Pontos percentuais que faltam para 90% da população com rede coletora de esgoto.' },
+    agua:       { col: 'agua_pct',       meta: 99, dir: 1,  nome: 'atendimento de água',     sub: 'Pontos percentuais que faltam para 99% da população com rede de água.' },
+    tratamento: { col: 'tratamento_pct', meta: 80, dir: 1,  nome: 'esgoto tratado',          sub: 'Pontos percentuais que faltam para tratar 80% do esgoto (em relação à água consumida).' },
+    perdas:     { col: 'perdas_pct',     meta: 25, dir: -1, nome: 'perdas na distribuição',  sub: 'Pontos percentuais acima do limite de 25% de perdas na distribuição.' }
+  };
+  const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['R$ ', ''] });
+  window.SB_FMT = {
+    pct: (v) => loc.format(',.1f')(v) + '%',
+    num: (v) => loc.format(',.1f')(v),
+    int: (v) => loc.format(',d')(Math.round(v)),
+    mi:  (v) => loc.format(',.1f')(v / 1e6) + ' milhões'
+  };
+  window.SB_IND_ATUAL = () => {
+    const s = document.querySelector('#sb-indicador');
+    return (s && window.SB_IND[s.value]) ? s.value : 'esgoto';
+  };
+  window.SB_ROWS = () => {
+    const d = dash.data('estados');
+    if (d.status !== 'ok') return null;
+    return d.data.map((r) => ({
+      uf: r.uf, nome: r.nome, regiao: r.regiao,
+      agua_pct: +r.agua_pct, esgoto_pct: +r.esgoto_pct, tratamento_pct: +r.tratamento_pct, perdas_pct: +r.perdas_pct,
+      faltam_agua: +r.faltam_agua, faltam_esgoto: +r.faltam_esgoto, perdido_mi_m3: +r.perdido_mi_m3,
+      metas_cumpridas: +r.metas_cumpridas, populacao: +r.populacao
+    }));
+  };
+  window.SB_GAP = (row, key) => {
+    const ind = window.SB_IND[key];
+    const v = row[ind.col];
+    return ind.dir > 0 ? Math.max(0, ind.meta - v) : Math.max(0, v - ind.meta);
+  };
+  // Classes do mapa: meta atingida, até 10, 10–25, 25–50, 50 ou mais pontos
+  window.SB_CLASSES = [
+    { ate: 0,        rotulo: 'Meta atingida', mix: 0 },
+    { ate: 10,       rotulo: 'Até 10 p.p.',    mix: 28 },
+    { ate: 25,       rotulo: '10 a 25 p.p.',   mix: 50 },
+    { ate: 50,       rotulo: '25 a 50 p.p.',   mix: 75 },
+    { ate: Infinity, rotulo: '50 p.p. ou mais', mix: 100 }
+  ];
+  window.SB_COR = (gap) => {
+    const c = window.SB_CLASSES.find((k) => gap <= k.ate) || window.SB_CLASSES[window.SB_CLASSES.length - 1];
+    if (c.mix === 0) return 'var(--color-panel)';
+    return `color-mix(in oklab, ${dash.colors[0]} ${c.mix}%, var(--color-bg))`;
+  };
+
+  dash.calc('metas', {
+    title: 'Estados que já cumprem cada meta',
+    description: 'Conta as 27 UFs (sem o total Brasil) com água ≥ 99%, esgoto ≥ 90%, tratamento ≥ 80% e perdas ≤ 25%.',
+    inputs: ['estados'],
+    fn: (estados) => {
+      const ufs = estados.filter((r) => r.uf !== 'BR');
+      return [{
+        agua: ufs.filter((r) => +r.agua_pct >= 99).length,
+        esgoto: ufs.filter((r) => +r.esgoto_pct >= 90).length,
+        tratamento: ufs.filter((r) => +r.tratamento_pct >= 80).length,
+        perdas: ufs.filter((r) => +r.perdas_pct <= 25).length
+      }];
+    }
+  });
+
+  const sel = document.querySelector('#sb-indicador');
+  if (sel) sel.addEventListener('change', () => {
+    ['mapa', 'legenda', 'mapa-sub', 'barras', 'ranking-sub'].forEach((n) => dash.draw(n));
+  });
+</script>
+
+<script>
+  // Números do texto e dos cartões (linha do Brasil)
+  const brasil = () => { const rows = window.SB_ROWS(); return rows ? rows.find((r) => r.uf === 'BR') : null; };
+  const texto = (nome, f) => dash.draw(nome, (el) => {
+    const br = brasil();
+    el.classList.remove('dash-skeleton');
+    el.textContent = br ? f(br) : '—';
+  });
+  texto('lede-esgoto', (b) => window.SB_FMT.pct(b.esgoto_pct));
+  texto('lede-faltam', (b) => window.SB_FMT.mi(b.faltam_esgoto));
+  texto('kpi-agua', (b) => window.SB_FMT.pct(b.agua_pct));
+  texto('kpi-agua-faltam', (b) => window.SB_FMT.mi(b.faltam_agua));
+  texto('kpi-esgoto', (b) => window.SB_FMT.pct(b.esgoto_pct));
+  texto('kpi-esgoto-faltam', (b) => window.SB_FMT.mi(b.faltam_esgoto));
+  texto('kpi-tratamento', (b) => window.SB_FMT.pct(b.tratamento_pct));
+  texto('kpi-perdas', (b) => window.SB_FMT.pct(b.perdas_pct));
+  texto('kpi-perdido', (b) => window.SB_FMT.int(b.perdido_mi_m3));
+
+  const contagem = (nome, campo) => dash.draw(nome, (el) => {
+    const m = dash.data('metas');
+    el.classList.remove('dash-skeleton');
+    el.textContent = (m.status === 'ok' && m.data && m.data[0]) ? String(m.data[0][campo]) : '—';
+  });
+  contagem('lede-n', 'esgoto');
+  contagem('kpi-trat-n', 'tratamento');
+
+  dash.draw('mapa-sub', (el) => { el.textContent = window.SB_IND[window.SB_IND_ATUAL()].sub; });
+  dash.draw('ranking-sub', (el) => {
+    const ind = window.SB_IND[window.SB_IND_ATUAL()];
+    el.textContent = `Valor de ${ind.nome} em 2024; a linha tracejada marca ${ind.dir > 0 ? 'a meta' : 'o limite'} de ${ind.meta}%. Quem está mais longe aparece primeiro.`;
+  });
+
+  dash.draw('legenda', (el) => {
+    el.replaceChildren(...window.SB_CLASSES.map((k) => {
+      const s = document.createElement('span');
+      const i = document.createElement('i');
+      i.style.background = k.mix === 0 ? 'var(--color-panel)' : `color-mix(in oklab, ${dash.colors[0]} ${k.mix}%, var(--color-bg))`;
+      s.append(i, document.createTextNode(k.rotulo));
+      return s;
+    }));
+  });
+</script>
+
+<script>
+  // Mapa coroplético com tooltip
+  dash.draw('mapa', {
+    mount: (el) => {
+      const svg = d3.select(el).append('svg').attr('role', 'img');
+      svg.append('g').attr('class', 'sb-states');
+      svg.append('g').attr('class', 'sb-labels');
+      const tip = d3.select(el).append('div').attr('class', 'sb-tip').attr('hidden', true);
+      return { svg, tip };
+    },
+    update: (el, { svg, tip }) => {
+      const rows = window.SB_ROWS();
+      const malha = dash.data('malha');
+      const est = dash.data('estados');
+      el.querySelectorAll('.sb-fail').forEach((n) => n.remove());
+      if (!rows || malha.status !== 'ok' || !malha.data || !malha.data.features) {
+        svg.attr('hidden', true);
+        if (est.status === 'error' || malha.status === 'error') {
+          const p = document.createElement('p'); p.className = 'sb-fail'; p.textContent = 'Não foi possível carregar o mapa.'; el.append(p);
+        }
+        return;
+      }
+      svg.attr('hidden', null);
+      const key = window.SB_IND_ATUAL();
+      const ind = window.SB_IND[key];
+      const porUf = new Map(rows.map((r) => [r.uf, r]));
+      const w = Math.max(280, el.clientWidth);
+      const h = Math.round(w * 0.95);
+      const proj = d3.geoMercator().fitSize([w, h], malha.data);
+      const path = d3.geoPath(proj);
+      svg.attr('viewBox', `0 0 ${w} ${h}`)
+        .attr('aria-label', `Mapa do Brasil por estado: distância até a meta de ${ind.nome} em 2024.`);
+
+      const mostra = (ev, f) => {
+        const r = porUf.get(f.properties.uf);
+        if (!r) return;
+        const gap = window.SB_GAP(r, key);
+        tip.attr('hidden', null).html('');
+        tip.append('strong').text(`${r.nome} (${r.uf})`);
+        const linha = (rot, val) => { const d = tip.append('div').attr('class', 'sb-tip-row'); d.append('span').text(rot); d.append('b').text(val); };
+        linha(ind.nome[0].toUpperCase() + ind.nome.slice(1), window.SB_FMT.pct(r[ind.col]));
+        linha(ind.dir > 0 ? 'Falta para a meta' : 'Acima do limite', gap === 0 ? 'meta atingida' : window.SB_FMT.num(gap) + ' p.p.');
+        if (key === 'agua') linha('Pessoas a atender', window.SB_FMT.int(r.faltam_agua));
+        if (key === 'esgoto') linha('Pessoas a atender', window.SB_FMT.int(r.faltam_esgoto));
+        linha('Metas cumpridas', `${r.metas_cumpridas} de 3`);
+        const box = el.getBoundingClientRect();
+        const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+        let x = ev.clientX - box.left + 12, y = ev.clientY - box.top + 12;
+        if (x + tw > box.width) x = Math.max(0, ev.clientX - box.left - tw - 12);
+        if (y + th > box.height) y = Math.max(0, ev.clientY - box.top - th - 12);
+        tip.style('left', x + 'px').style('top', y + 'px');
+      };
+
+      svg.select('.sb-states').selectAll('path')
+        .data(malha.data.features, (f) => f.properties.uf)
+        .join('path')
+        .attr('class', 'sb-state')
+        .attr('d', path)
+        .style('fill', (f) => { const r = porUf.get(f.properties.uf); return r ? window.SB_COR(window.SB_GAP(r, key)) : 'var(--color-panel)'; })
+        .on('pointerenter pointermove pointerdown', function (ev, f) { d3.select(this).classed('is-hover', true).raise(); mostra(ev, f); })
+        .on('pointerleave', function () { d3.select(this).classed('is-hover', false); tip.attr('hidden', true); });
+
+      svg.select('.sb-labels').selectAll('text')
+        .data(malha.data.features.filter((f) => path.area(f) > 900), (f) => f.properties.uf)
+        .join('text')
+        .attr('class', 'sb-maplabel')
+        .attr('text-anchor', 'middle')
+        .attr('dominant-baseline', 'middle')
+        .attr('x', (f) => path.centroid(f)[0])
+        .attr('y', (f) => path.centroid(f)[1])
+        .text((f) => f.properties.uf);
+    }
+  });
+</script>
+
+<script>
+  // Ranking em barras horizontais com a linha da meta
+  dash.draw('barras', {
+    mount: (el) => {
+      const svg = d3.select(el).append('svg').attr('role', 'img');
+      const tip = d3.select(el).append('div').attr('class', 'sb-tip').attr('hidden', true);
+      return { svg, tip };
+    },
+    update: (el, { svg, tip }) => {
+      const rows = window.SB_ROWS();
+      const est = dash.data('estados');
+      el.querySelectorAll('.sb-fail').forEach((n) => n.remove());
+      if (!rows) {
+        svg.attr('hidden', true);
+        if (est.status === 'error') { const p = document.createElement('p'); p.className = 'sb-fail'; p.textContent = 'Não foi possível carregar o ranking.'; el.append(p); }
+        return;
+      }
+      svg.attr('hidden', null);
+      const key = window.SB_IND_ATUAL();
+      const ind = window.SB_IND[key];
+      const ufs = rows.filter((r) => r.uf !== 'BR')
+        .sort((a, b) => d3.descending(window.SB_GAP(a, key), window.SB_GAP(b, key)) || (ind.dir > 0 ? a[ind.col] - b[ind.col] : b[ind.col] - a[ind.col]));
+      const w = Math.max(280, el.clientWidth);
+      const barH = 14, gap = 5, top = 22, bottom = 26;
+      const h = top + ufs.length * (barH + gap) + bottom;
+      svg.attr('viewBox', `0 0 ${w} ${h}`)
+        .attr('aria-label', `Barras com ${ind.nome} por estado em 2024, ordenadas da maior para a menor distância da meta de ${ind.meta}%.`);
+
+      // margem esquerda a partir do maior rótulo, medido no próprio SVG
+      const medida = svg.append('text').attr('class', 'sb-barlabel').attr('visibility', 'hidden');
+      let left = 40;
+      ufs.forEach((r) => { medida.text(r.nome); left = Math.max(left, medida.node().getComputedTextLength() + 10); });
+      medida.text('100,0%');
+      const right = medida.node().getComputedTextLength() + 10;
+      medida.remove();
+
+      const x = d3.scaleLinear().domain([0, 100]).range([left, w - right]);
+      const y = (i) => top + i * (barH + gap);
+
+      svg.selectAll('g.sb-grid').data([0]).join('g').attr('class', 'sb-grid')
+        .selectAll('line').data([0, 25, 50, 75, 100]).join('line')
+        .attr('class', 'sb-gridline').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top - 4).attr('y2', h - bottom);
+      svg.selectAll('g.sb-axis').data([0]).join('g').attr('class', 'sb-axis')
+        .attr('transform', `translate(0,${h - bottom})`)
+        .call(d3.axisBottom(x).tickValues([0, 25, 50, 75, 100]).tickFormat((d) => d + '%').tickSizeOuter(0));
+
+      const linhas = svg.selectAll('g.sb-row').data(ufs, (r) => r.uf).join((enter) => {
+        const g = enter.append('g').attr('class', 'sb-row');
+        g.append('rect').attr('class', 'sb-hit').attr('fill', 'transparent');
+        g.append('path').attr('class', 'sb-bar');
+        g.append('text').attr('class', 'sb-barlabel').attr('text-anchor', 'end').attr('dominant-baseline', 'middle');
+        g.append('text').attr('class', 'sb-value').attr('dominant-baseline', 'middle');
+        return g;
+      });
+      linhas.attr('transform', (r, i) => `translate(0,${y(i)})`);
+      linhas.select('.sb-hit').attr('x', 0).attr('y', -gap / 2).attr('width', w).attr('height', barH + gap);
+      linhas.select('.sb-bar')
+        .style('fill', dash.colors[0])
+        .attr('d', (r) => {
+          const x0 = x(0), x1 = Math.max(x(0) + 1, x(r[ind.col])), rr = Math.min(4, (x1 - x0) / 2);
+          return `M${x0},0H${x1 - rr}Q${x1},0 ${x1},${rr}V${barH - rr}Q${x1},${barH} ${x1 - rr},${barH}H${x0}Z`;
+        });
+      linhas.select('.sb-barlabel').attr('x', left - 8).attr('y', barH / 2).text((r) => r.nome);
+      linhas.select('.sb-value').attr('x', (r) => x(r[ind.col]) + 4).attr('y', barH / 2).text((r) => window.SB_FMT.num(r[ind.col]));
+
+      svg.selectAll('line.sb-ref').data([ind.meta]).join('line').attr('class', 'sb-ref')
+        .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top - 6).attr('y2', h - bottom);
+      svg.selectAll('text.sb-reflabel').data([ind.meta]).join('text').attr('class', 'sb-reflabel')
+        .attr('x', (d) => x(d)).attr('y', top - 10).attr('text-anchor', ind.meta > 85 ? 'end' : 'middle')
+        .text((d) => (ind.dir > 0 ? 'meta ' : 'limite ') + d + '%');
+
+      linhas.on('pointerenter pointermove pointerdown', (ev, r) => {
+        const g = window.SB_GAP(r, key);
+        tip.attr('hidden', null).html('');
+        tip.append('strong').text(`${r.nome} (${r.uf})`);
+        const linha = (rot, val) => { const d = tip.append('div').attr('class', 'sb-tip-row'); d.append('span').text(rot); d.append('b').text(val); };
+        linha(ind.nome[0].toUpperCase() + ind.nome.slice(1), window.SB_FMT.pct(r[ind.col]));
+        linha(ind.dir > 0 ? 'Falta para a meta' : 'Acima do limite', g === 0 ? 'meta atingida' : window.SB_FMT.num(g) + ' p.p.');
+        linha('Região', r.regiao);
+        const box = el.getBoundingClientRect();
+        const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+        let px = ev.clientX - box.left + 12, py = ev.clientY - box.top + 12;
+        if (px + tw > box.width) px = Math.max(0, ev.clientX - box.left - tw - 12);
+        if (py + th > box.height) py = Math.max(0, ev.clientY - box.top - th - 12);
+        tip.style('left', px + 'px').style('top', py + 'px');
+      }).on('pointerleave', () => tip.attr('hidden', true));
+    }
+  });
+</script>
+
+<script>
+  // Tabela: estados por esgoto (do menor para o maior) e o Brasil no fim
+  dash.draw('tabela', (tbody) => {
+    const rows = window.SB_ROWS();
+    const est = dash.data('estados');
+    if (!rows) {
+      const tr = document.createElement('tr'); const td = document.createElement('td');
+      td.colSpan = 9; td.className = 'sb-fail';
+      td.textContent = est.status === 'error' ? 'Não foi possível carregar a tabela.' : '—';
+      tr.append(td); tbody.replaceChildren(tr); return;
+    }
+    const ord = rows.filter((r) => r.uf !== 'BR').sort((a, b) => a.esgoto_pct - b.esgoto_pct)
+      .concat(rows.filter((r) => r.uf === 'BR'));
+    const F = window.SB_FMT;
+    tbody.replaceChildren(...ord.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.uf;
+      if (r.uf === 'BR') tr.className = 'sb-br';
+      [r.nome, r.regiao, F.num(r.agua_pct), F.num(r.esgoto_pct), F.num(r.tratamento_pct), F.num(r.perdas_pct),
+       F.int(r.faltam_agua), F.int(r.faltam_esgoto), r.uf === 'BR' ? '' : String(r.metas_cumpridas)]
+        .forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+      return tr;
+    }));
+  });
+</script>
